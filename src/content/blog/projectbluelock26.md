@@ -51,12 +51,12 @@ Spielern. Allein bei [FM Scout](https://www.fmscout.com/a-fm26-blue-lock.html) w
 
 ## War es ein Erfolg?
 
-Allein bei FM Scout wurden meine Blue-Lock-Dateien über 7.000 Mal heruntergeladen, dazu kommen Steam Workshop, Patreon
-und meine eigene Seite. Rund um die Mod hat sich eine kleine Community gebildet, die meine Arbeit aufgreift,
-weiterentwickelt und an eigene Vorstellungen anpasst. Wenn du auch ein Teil dieser Community sein möchtest, tritt doch
-meinem [Discord](https://discord.gg/G8hRPd47JS) bei. Natürlich ist es eine Herausforderung, fiktive Manga-Charaktere
-glaubwürdig in eine realistische Fußballsimulation wie _Football Manager_ zu übertragen. Dennoch bin ich mit dem
-bisherigen Ergebnis sehr zufrieden – unter den gegebenen Umständen würde ich sagen: Ja, es war ein Erfolg.
+Meine Blue-Lock-Dateien wurden bei FM Scout über 8.000 Mal und im Steam Workshop rund 3.000 Mal heruntergeladen, dazu
+kommen Patreon und meine eigene Seite. Rund um die Mod hat sich eine kleine Community gebildet, die meine Arbeit
+aufgreift, weiterentwickelt und an eigene Vorstellungen anpasst. Wenn du auch ein Teil dieser Community sein möchtest,
+tritt doch meinem [Discord](https://discord.gg/G8hRPd47JS) bei. Natürlich ist es eine Herausforderung, fiktive
+Manga-Charaktere glaubwürdig in eine realistische Fußballsimulation wie _Football Manager_ zu übertragen. Dennoch bin
+ich mit dem bisherigen Ergebnis sehr zufrieden – unter den gegebenen Umständen würde ich sagen: Ja, es war ein Erfolg.
 
 ## Wo kann man die Dateien herunterladen?
 
