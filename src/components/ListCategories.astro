@@ -6,7 +6,11 @@ const categories = await getCategories()
 const { activeCategory } = Astro.props
 ---
 
-<div class='relative flex flex-wrap min-w-full gap-5'>
+<!-- bleibt beim Scrollen direkt unter dem Header stehen; ::before malt den Hintergrund per Schatten über die ganze
+     Fensterbreite (ein Schatten macht die Seite nicht breiter, clip-path schneidet ihn oben und unten ab) -->
+<div
+	class="sticky top-12 z-30 -mt-3 pt-3 flex flex-wrap min-w-full gap-5 before:content-[''] before:absolute before:inset-0 before:-z-50 before:bg-white before:shadow-[0_0_0_100vmax_white] before:[clip-path:inset(0_-100vmax)] dark:before:bg-[#0a0910] dark:before:shadow-[0_0_0_100vmax_#0a0910]"
+>
 	<Category />
 	{
 		categories.map((category: string) => (
