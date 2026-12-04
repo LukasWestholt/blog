@@ -1,6 +1,7 @@
 ---
 title: 'FM27 association databases: real leagues for Football Manager 27'
-description: 'Databases for 55 associations in Europe and Asia: real leagues with clubs, promotion, relegation and rules.'
+description:
+  'Databases for 55 associations in Europe and Asia: real leagues with clubs, promotion, relegation and rules.'
 pubDate: 'Dec 04 2026'
 heroImage: '../../../assets/images/Produkte/banner-verbaende-en.jpg'
 author: 'Lukas Ruminski'
@@ -10,9 +11,9 @@ tags: ['FM27', 'Database', 'Legolukas Studios']
 
 ## What is it?
 
-In Football Manager many countries are only playable with one or two leagues, and that's it. My
-**FM27 association databases** rebuild the league systems of real associations: with the actual leagues and their clubs,
-with promotion and relegation between the tiers and the rules that apply there.
+In Football Manager many countries are only playable with one or two leagues, and that's it. My **FM27 association
+databases** rebuild the league systems of real associations: with the actual leagues and their clubs, with promotion and
+relegation between the tiers and the rules that apply there.
 
 ## What's included
 

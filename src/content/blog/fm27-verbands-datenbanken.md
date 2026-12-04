@@ -10,18 +10,18 @@ tags: ['FM27', 'Database', 'Legolukas Studios']
 
 ## Worum geht es?
 
-In Football Manager sind viele Länder nur mit ein oder zwei Ligen spielbar, darunter ist Schluss. Meine
-**FM27 Verbands-Datenbanken** bauen die Ligensysteme echter Verbände nach: mit den tatsächlichen Ligen und ihren
-Vereinen, mit Auf- und Abstieg zwischen den Spielklassen und den Regeln, die dort gelten.
+In Football Manager sind viele Länder nur mit ein oder zwei Ligen spielbar, darunter ist Schluss. Meine **FM27
+Verbands-Datenbanken** bauen die Ligensysteme echter Verbände nach: mit den tatsächlichen Ligen und ihren Vereinen, mit
+Auf- und Abstieg zwischen den Spielklassen und den Regeln, die dort gelten.
 
 ## Was drin ist
 
-- **55 Verbände** aus Europa und Asien, von Albanien über Deutschland und England bis Saudi-Arabien, Südkorea und
-  China. Allein Italien bringt über 700 Vereine mit, Frankreich über 500.
+- **55 Verbände** aus Europa und Asien, von Albanien über Deutschland und England bis Saudi-Arabien, Südkorea und China.
+  Allein Italien bringt über 700 Vereine mit, Frankreich über 500.
 - **Eine Datei je Verband**: Du suchst dir genau die Länder aus, die du in deiner Karriere haben willst. Dateien
   verschiedener Verbände lassen sich kombinieren.
-- **Varianten** für manche Verbände, zum Beispiel eine Regionalliga-Reform in Deutschland. Insgesamt sind es 67
-  Dateien; pro Verband wählst du eine davon.
+- **Varianten** für manche Verbände, zum Beispiel eine Regionalliga-Reform in Deutschland. Insgesamt sind es 67 Dateien;
+  pro Verband wählst du eine davon.
 - **Download nach Wahl**: Auf der Website hakst du die gewünschten Dateien an und lädst sie zusammen als ZIP, oder du
   nimmst alle auf einmal.
 

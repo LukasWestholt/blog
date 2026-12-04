@@ -21,26 +21,25 @@ Angefangen hat das Projekt mit _Football Manager 24_, inzwischen gibt es die Dat
 
 ### Football Manager 27
 
-Die [FM27-Version](https://legolukas.com/products/fm27-blue-lock) (0.9, November 2026) bringt 190 Spieler: jede
-bekannte Figur aus dem Manga, auch die U20 Englands und einige Highschool-Spieler, dazu einige Trainer. Facepack, Logos
-und Stadien sind an die FM27-IDs angepasst.
+Die [FM27-Version](https://legolukas.com/products/fm27-blue-lock) (0.9, November 2026) bringt 190 Spieler: jede bekannte
+Figur aus dem Manga, auch die U20 Englands und einige Highschool-Spieler, dazu einige Trainer. Facepack, Logos und
+Stadien sind an die FM27-IDs angepasst.
 
 ### Football Manager 26
 
 Die [FM26-Version](https://legolukas.com/products/fm26-blue-lock) (0.9.7, November 2026) hat denselben Umfang mit 190
-Spielern. Allein bei [FM Scout](https://www.fmscout.com/a-fm26-blue-lock.html) wurde sie über 2.000 Mal
-heruntergeladen.
+Spielern. Allein bei [FM Scout](https://www.fmscout.com/a-fm26-blue-lock.html) wurde sie über 2.000 Mal heruntergeladen.
 
 ### Football Manager 24
 
 - **[Player Only](https://legolukas.com/products/fm24-blue-lock)** (1.2.0, November 2026): die 190 Spieler, nachgezogen
   auf den Stand der neueren Versionen.
-- **Version 1.1.0**: meine erste Blue-Lock-Datenbank mit den Spielern vor dem U20-Spiel, Team Blue Lock und Team
-  Rejects in der J3 League. Sie bleibt frei, auch im
+- **Version 1.1.0**: meine erste Blue-Lock-Datenbank mit den Spielern vor dem U20-Spiel, Team Blue Lock und Team Rejects
+  in der J3 League. Sie bleibt frei, auch im
   [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3353269287) und bei
   [FM Scout](https://www.fmscout.com/a-blue-lock-fm24-database.html).
-- **[Neo Egoist League](https://legolukas.com/products/fm24-blue-lock-neo-egoist-league)**: die Liga aus dem Manga
-  als komplette Liga mit 16 Teams, Playoffs mit Golden Goal und umgebautem japanischem Ligasystem darunter.
+- **[Neo Egoist League](https://legolukas.com/products/fm24-blue-lock-neo-egoist-league)**: die Liga aus dem Manga als
+  komplette Liga mit 16 Teams, Playoffs mit Golden Goal und umgebautem japanischem Ligasystem darunter.
 
 ### Was alle Versionen gemeinsam haben
 
@@ -55,10 +54,9 @@ heruntergeladen.
 Allein bei FM Scout wurden meine Blue-Lock-Dateien über 7.000 Mal heruntergeladen, dazu kommen Steam Workshop, Patreon
 und meine eigene Seite. Rund um die Mod hat sich eine kleine Community gebildet, die meine Arbeit aufgreift,
 weiterentwickelt und an eigene Vorstellungen anpasst. Wenn du auch ein Teil dieser Community sein möchtest, tritt doch
-meinem [Discord](https://discord.gg/G8hRPd47JS) bei.
-Natürlich ist es eine Herausforderung, fiktive Manga-Charaktere glaubwürdig in eine realistische Fußballsimulation wie
-_Football Manager_ zu übertragen. Dennoch bin ich mit dem bisherigen Ergebnis sehr zufrieden – unter den gegebenen
-Umständen würde ich sagen: Ja, es war ein Erfolg.
+meinem [Discord](https://discord.gg/G8hRPd47JS) bei. Natürlich ist es eine Herausforderung, fiktive Manga-Charaktere
+glaubwürdig in eine realistische Fußballsimulation wie _Football Manager_ zu übertragen. Dennoch bin ich mit dem
+bisherigen Ergebnis sehr zufrieden – unter den gegebenen Umständen würde ich sagen: Ja, es war ein Erfolg.
 
 ## Wo kann man die Dateien herunterladen?
 
@@ -70,16 +68,13 @@ später für alle.
 
 Zur Erstellung der Mod verwende ich den offiziellen _Pre-Game Editor_ der jeweiligen Football-Manager-Version. Mit
 diesem Tool lassen sich Spieler, Vereine, Wettbewerbe und viele andere Elemente der Datenbank gezielt bearbeiten oder
-neu erstellen.
-Ich habe für jeden Blue Lock-Charakter eigene Spielerprofile angelegt – inklusive realistischer Attribute,
-Persönlichkeitswerte, Herkunft und Potenzial.
-Der gesamte Prozess war zeitintensiv, besonders die Balance zwischen Manga-Fiktion und FM-Realismus zu finden. Aber
-genau das macht den Reiz dieses Projekts aus.
+neu erstellen. Ich habe für jeden Blue Lock-Charakter eigene Spielerprofile angelegt – inklusive realistischer
+Attribute, Persönlichkeitswerte, Herkunft und Potenzial. Der gesamte Prozess war zeitintensiv, besonders die Balance
+zwischen Manga-Fiktion und FM-Realismus zu finden. Aber genau das macht den Reiz dieses Projekts aus.
 
 ## Fazit
 
-_Projekt Blue Lock_ ist mein Versuch, die kreative Welt eines Mangas mit der Tiefe einer Fußballsimulation zu
-verbinden. Trotz der Herausforderungen, fiktive Figuren in ein realistisches Spiel zu integrieren, hat die Modifikation
-eine tolle Resonanz bekommen.
-Ich freue mich, dass das Projekt so viele Spieler\*innen begeistert hat, und bin gespannt, wie sich Blue Lock im
-FM-Universum weiterentwickelt – sei es durch meine Updates oder durch eure eigenen Anpassungen.
+_Projekt Blue Lock_ ist mein Versuch, die kreative Welt eines Mangas mit der Tiefe einer Fußballsimulation zu verbinden.
+Trotz der Herausforderungen, fiktive Figuren in ein realistisches Spiel zu integrieren, hat die Modifikation eine tolle
+Resonanz bekommen. Ich freue mich, dass das Projekt so viele Spieler\*innen begeistert hat, und bin gespannt, wie sich
+Blue Lock im FM-Universum weiterentwickelt – sei es durch meine Updates oder durch eure eigenen Anpassungen.

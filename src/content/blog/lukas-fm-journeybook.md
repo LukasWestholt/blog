@@ -1,6 +1,7 @@
 ---
 title: 'Lukas FM Journeybook: deine FM-Karriere als Chronik'
-description: 'Das Journeybook liest deinen Football-Manager-Spielstand mit und macht daraus eine Chronik deiner Karriere.'
+description:
+  'Das Journeybook liest deinen Football-Manager-Spielstand mit und macht daraus eine Chronik deiner Karriere.'
 pubDate: 'Dec 04 2026'
 heroImage: '../../assets/images/Produkte/banner-journeybook.jpg'
 author: 'Lukas Ruminski'
@@ -36,14 +37,14 @@ langen Karriere einsteigt, verliert seine Vorgeschichte nicht.
 ## Technik
 
 Das Journeybook läuft unter Windows und, neu, auch auf dem Mac (Apple Silicon und Intel). Es unterstützt FM26 und FM27,
-auch gleichzeitig. Gesichter, Wappen und Pokale kommen aus deinem eigenen FM-Grafikordner, alle Daten bleiben auf
-deinem Rechner. Teilen kannst du deine Karriere als Datei mit Bildern oder als eigene kleine Website, zum Beispiel für
-deine Zuschauer. Programm und Journeybook gibt es auf Deutsch und Englisch, Updates installieren sich mit einem Klick.
+auch gleichzeitig. Gesichter, Wappen und Pokale kommen aus deinem eigenen FM-Grafikordner, alle Daten bleiben auf deinem
+Rechner. Teilen kannst du deine Karriere als Datei mit Bildern oder als eigene kleine Website, zum Beispiel für deine
+Zuschauer. Programm und Journeybook gibt es auf Deutsch und Englisch, Updates installieren sich mit einem Klick.
 
 ## Download und Lizenz
 
-Das Journeybook ist in der **Beta**. Der Download ist kostenlos und Ansehen geht immer. Für neue Schnappschüsse
-brauchst du eine Lizenz, die es für Unterstützer auf [Patreon](https://www.patreon.com/c/legolukas) gibt.
+Das Journeybook ist in der **Beta**. Der Download ist kostenlos und Ansehen geht immer. Für neue Schnappschüsse brauchst
+du eine Lizenz, die es für Unterstützer auf [Patreon](https://www.patreon.com/c/legolukas) gibt.
 
 Download, Anleitung und alle Funktionen findest du auf der
 [Produktseite auf legolukas.com](https://legolukas.com/products/journeybook).

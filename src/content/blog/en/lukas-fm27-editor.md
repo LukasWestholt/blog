@@ -16,7 +16,8 @@ of my FM26 Editor and brings over all of its features, adapted to FM27.
 
 ## What you can edit
 
-- **Players**: attributes, positions, personal details, contracts, injuries, bans, promises, relationships and languages.
+- **Players**: attributes, positions, personal details, contracts, injuries, bans, promises, relationships and
+  languages.
 - **Staff**: attributes, roles, nation knowledge, formations and tendencies, coaching badge and club moves.
 - **Clubs**: finances, board, vision, kits, transfer embargo, facilities, squad and staff lists.
 - **Competitions**: registration rules, eligibility, league tables, substitution rules, VAR and prize money.

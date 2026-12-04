@@ -10,10 +10,9 @@ tags: ['FM26', 'FM27', 'Journeybook', 'Legolukas Studios']
 
 ## What is it?
 
-In Football Manager it is easy to forget everything that happened over a long career. The **Lukas FM Journeybook**
-keeps track of it: you play as usual, and every time you save, the Journeybook takes a snapshot of your save. From that
-it builds a chronicle with every job, title, match and player, which you open in your browser, even when FM is not
-running.
+In Football Manager it is easy to forget everything that happened over a long career. The **Lukas FM Journeybook** keeps
+track of it: you play as usual, and every time you save, the Journeybook takes a snapshot of your save. From that it
+builds a chronicle with every job, title, match and player, which you open in your browser, even when FM is not running.
 
 The Journeybook only reads. It does not change anything in your game or your save.
 
@@ -36,8 +35,8 @@ middle of a long career, you don't lose its history.
 ## Tech
 
 The Journeybook runs on Windows and, new, on the Mac too (Apple Silicon and Intel). It supports FM26 and FM27, even at
-the same time. Faces, crests and trophies come from your own FM graphics folder, and all data stays on your computer. You
-can share your career as a file with images or as your own small website, for example for your viewers. The program
+the same time. Faces, crests and trophies come from your own FM graphics folder, and all data stays on your computer.
+You can share your career as a file with images or as your own small website, for example for your viewers. The program
 and the Journeybook are available in English and German, and updates install with one click.
 
 ## Download and license
