@@ -6,12 +6,15 @@ import { cn } from '@/utils'
 type Props = {
 	posts: CollectionEntry<'blog'>[]
 	FirstBig?: boolean
+	// Unbegrenztes Scrollen: so viele Beiträge werden je Schritt eingeblendet
+	batch?: number
 }
 
-const { posts, FirstBig = false } = Astro.props
+const { posts, FirstBig = false, batch = 6 } = Astro.props
 ---
 
 <section
+	data-infinite={batch}
 	class={cn(
 		`grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3  gap-8 mt-3`,
 		FirstBig && `md:[&>*:first-child]:col-span-2`
@@ -32,3 +35,34 @@ const { posts, FirstBig = false } = Astro.props
 		})
 	}
 </section>
+<div data-infinite-sentinel aria-hidden='true' class='h-px'></div>
+
+<script>
+	// Alle Beiträge stehen im HTML (ohne JavaScript ist also alles sichtbar). Mit JavaScript
+	// werden sie schrittweise eingeblendet, sobald man ans Ende der Liste scrollt.
+	// 'astro:page-load' statt 'DOMContentLoaded' wegen View Transitions.
+	document.addEventListener('astro:page-load', () => {
+		for (const list of document.querySelectorAll<HTMLElement>('[data-infinite]')) {
+			const batch = Number(list.dataset.infinite) || 6
+			const items = Array.from(list.children) as HTMLElement[]
+			const sentinel = list.nextElementSibling
+			if (items.length <= batch || !(sentinel instanceof HTMLElement)) continue
+
+			let shown = batch
+			items.slice(batch).forEach((el) => (el.style.display = 'none'))
+
+			const observer = new IntersectionObserver(
+				(entries) => {
+					if (!entries.some((e) => e.isIntersecting)) return
+					items.slice(shown, shown + batch).forEach((el) => (el.style.display = ''))
+					shown += batch
+					observer.unobserve(sentinel)
+					// erneut beobachten: ist das Ende noch sichtbar (großer Bildschirm), kommt gleich der nächste Schritt
+					if (shown < items.length) observer.observe(sentinel)
+				},
+				{ rootMargin: '0px 0px 600px 0px' }
+			)
+			observer.observe(sentinel)
+		}
+	})
+</script>

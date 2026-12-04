@@ -8,6 +8,8 @@ import { getCategoryTranslation } from '@/data/categories'
 import type { PaginateFunction } from 'astro'
 
 export async function getStaticPaths({ paginate }: { paginate: PaginateFunction }) {
+	// Alle Beiträge auf einer Seite, ListPosts blendet sie beim Scrollen nach und nach ein
+	const ALL_POSTS = 10000
 	const allCategories = await getCategories('all')
 	const paths = []
 
@@ -21,7 +23,7 @@ export async function getStaticPaths({ paginate }: { paginate: PaginateFunction 
 				...paginate(dePosts, {
 					params: { lang: undefined, category: categorySlug },
 					props: { categoryName: category },
-					pageSize: 5
+					pageSize: ALL_POSTS
 				})
 			)
 		}
@@ -32,7 +34,7 @@ export async function getStaticPaths({ paginate }: { paginate: PaginateFunction 
 				...paginate(enPosts, {
 					params: { lang: 'en', category: categorySlug },
 					props: { categoryName: category },
-					pageSize: 5
+					pageSize: ALL_POSTS
 				})
 			)
 		}
