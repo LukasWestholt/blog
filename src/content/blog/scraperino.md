@@ -1,8 +1,10 @@
 ---
 title: 'Scraperino'
-description: 'Was ist Scraperino'
+description:
+  'Eine Web-App, die Kleinanzeigen und eBay nach mehreren Suchbegriffen durchsucht und die Treffer als Excel-Datei
+  liefert.'
 pubDate: 'May 30 2026'
-heroImage: '../../assets/images/banner.jpg'
+heroImage: '../../assets/images/Projekte/banner-scraperino.jpg'
 author: 'Lukas Ruminski'
 category: 'Projects'
 tags: ['Projects', 'Scraperino']

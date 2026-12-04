@@ -2,7 +2,7 @@
 title: 'Calanyze'
 description: 'A calendar app that knows the Chinese lunisolar and the Islamic calendar alongside the Gregorian one.'
 pubDate: 'May 30 2026'
-heroImage: '../../../assets/images/book.jpg'
+heroImage: '../../../assets/images/Projekte/banner-calanyze-en.jpg'
 author: 'Lukas Ruminski'
 category: 'Projects'
 tags: ['Projects', 'Calanyze', 'Flutter']
@@ -23,8 +23,7 @@ Supabase.
 ## What the app can do
 
 - **Several calendar systems**: Gregorian, Chinese lunisolar and Hijri, switched on and off in the extension manager.
-- **Appointments in any calendar**: appointments and recurrences can be created directly in the lunar or Hijri
-  calendar.
+- **Appointments in any calendar**: appointments and recurrences can be created directly in the lunar or Hijri calendar.
 - **Reminders**: local notifications, also for recurring appointments.
 - **Tasks**: a to-do list alongside the calendar.
 - **Groups**: appointments can be sorted into categories.

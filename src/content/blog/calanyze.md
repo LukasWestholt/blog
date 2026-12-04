@@ -1,8 +1,10 @@
 ---
 title: 'Calanyze'
-description: 'Eine Kalender-App, die neben dem gregorianischen auch den chinesischen Mondkalender und den islamischen Kalender kennt.'
+description:
+  'Eine Kalender-App, die neben dem gregorianischen auch den chinesischen Mondkalender und den islamischen Kalender
+  kennt.'
 pubDate: 'May 30 2026'
-heroImage: '../../assets/images/book.jpg'
+heroImage: '../../assets/images/Projekte/banner-calanyze.jpg'
 author: 'Lukas Ruminski'
 category: 'Projects'
 tags: ['Projects', 'Calanyze', 'Flutter']
