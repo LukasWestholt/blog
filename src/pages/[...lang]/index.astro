@@ -3,21 +3,19 @@ import ListCategories from '@/components/ListCategories'
 import ListPosts from '@/components/ListPosts'
 import TitlePage from '@/components/TitlePage'
 import BaseLayout from '@/layouts/BaseLayout'
-import { getPosts } from '@/utils'
+import { getPosts, langStaticPaths, type Lang } from '@/utils'
+import { t } from '@/data/ui'
 import { siteConfig } from '@/site-config'
 
-export async function getStaticPaths() {
-	return [
-		{ params: { lang: undefined } }, // Generiert die Startseite /
-		{ params: { lang: 'en' } } // Generiert /en/
-	]
+// Startseite je Sprache: / und /en/
+export function getStaticPaths() {
+	return langStaticPaths()
 }
 
-const { lang } = Astro.params
-const currentLang = lang || 'de'
+const { lang } = Astro.props as { lang: Lang }
 
 // alle Beiträge; ListPosts blendet sie beim Scrollen nach und nach ein
-const posts = await getPosts(undefined, currentLang as 'de' | 'en')
+const posts = await getPosts(undefined, lang)
 ---
 
 <BaseLayout title='Home'>
@@ -25,9 +23,7 @@ const posts = await getPosts(undefined, currentLang as 'de' | 'en')
 	<ListCategories />
 
 	<div>
-		<h2 class='text-lg font-medium tracking-wide text-end'>
-			{currentLang === 'en' ? 'Latest Posts' : 'Neueste Beiträge'}
-		</h2>
+		<h2 class='text-lg font-medium tracking-wide text-end'>{t(lang, 'latestPosts')}</h2>
 		<ListPosts FirstBig={true} posts={posts} />
 	</div>
 </BaseLayout>

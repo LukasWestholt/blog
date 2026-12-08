@@ -1,42 +1,26 @@
 ---
 import { getCollection, render } from 'astro:content'
 import BlogPost from '@/layouts/BlogPost'
-import { getRelatedPosts } from '@/utils'
+import { getRelatedPosts, postLang, postSlug, langParam } from '@/utils'
+import { formatReadingTime } from '@/data/ui'
 
+// Beitrag unter der Adresse seiner Sprache: "calanyze" -> /post/calanyze/,
+// "en/calanyze" -> /en/post/calanyze/
 export async function getStaticPaths() {
-	const posts = (await getCollection('blog')).filter((post) => !post.data.draft)
+	const posts = await getCollection('blog', (post) => !post.data.draft)
 
-	return posts.map((post) => {
-		// Sprache erkennen und das "en/" aus dem Dateinamen (Slug) entfernen
-		const isEnglish = post.id.startsWith('en/')
-		const lang = isEnglish ? 'en' : undefined
-		const baseSlug = isEnglish ? post.id.replace(/^en\//, '') : post.id
-		const currentLang: 'de' | 'en' = isEnglish ? 'en' : 'de'
-
-		return {
-			// Baut die Pfade: "/en/post/calanyze" und "/post/fuechse-und-baby-boom"
-			params: { lang, slug: baseSlug },
-			props: { post, currentLang }
-		}
-	})
+	return posts.map((post) => ({
+		params: { lang: langParam(postLang(post.id)), slug: postSlug(post.id) },
+		props: { post }
+	}))
 }
 
-const { post, currentLang } = Astro.props
+const { post } = Astro.props
+const lang = postLang(post.id)
 const { Content, remarkPluginFrontmatter } = await render(post)
 
-// Lesezeit berechnen und perfekt formatieren
-function formatReadingTime(minutes: string | number | undefined, lang: string) {
-	if (!minutes) return ''
-	const parsed = typeof minutes === 'string' ? parseFloat(minutes) : minutes
-	if (isNaN(parsed)) return String(minutes)
-
-	const minutesRounded = Math.ceil(parsed)
-	if (lang === 'en') return `${minutesRounded} min read`
-	return `${minutesRounded} min Lesezeit`
-}
-
-const readTime = formatReadingTime(remarkPluginFrontmatter?.minutesRead, currentLang)
-const relatedPosts = await getRelatedPosts(post, currentLang)
+const readTime = formatReadingTime(remarkPluginFrontmatter?.minutesRead, lang)
+const relatedPosts = await getRelatedPosts(post, lang)
 ---
 
 <BlogPost id={post.id} data={post.data} readTime={readTime} relatedPosts={relatedPosts}>

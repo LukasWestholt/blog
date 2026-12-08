@@ -4,6 +4,7 @@ import { counterpartPath, isEnglishPath, isUntranslatable, postSlugFromPath } fr
 // Pfad der Übersetzung einer Seite (ohne Base) oder null, wenn es keine gibt.
 // Beiträge müssen in der anderen Sprache wirklich existieren; Listen (Startseite, Kategorien,
 // Tags) gibt es dank der Fallbacks in getPosts immer in beiden Sprachen.
+// Genutzt vom LanguageSwitcher und für die hreflang-Links in BaseHead.
 export async function getTranslationPath(path: string): Promise<string | null> {
 	if (isUntranslatable(path)) return null
 

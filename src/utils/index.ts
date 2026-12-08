@@ -10,11 +10,21 @@ export {
 } from './post'
 export { url, stripBase } from './url'
 export {
+	LANGS,
+	DEFAULT_LANG,
 	counterpartPath,
 	getLang,
 	getLocale,
+	getOgLocale,
 	isEnglishPath,
 	isUntranslatable,
+	langOfPath,
+	langParam,
+	langStaticPaths,
+	localizePath,
+	postLang,
+	postPath,
+	postSlug,
 	postSlugFromPath,
 	stripLang
 } from './lang'

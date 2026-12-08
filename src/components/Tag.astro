@@ -2,13 +2,11 @@
 export interface Props {
 	tag: string
 }
-import { url, stripBase, isEnglishPath } from '@/utils'
+import { url, getLang, localizePath } from '@/utils'
 
 const { tag } = Astro.props
-const currentPath = stripBase(Astro.url.pathname)
-const isEnglish = isEnglishPath(currentPath)
 const tagSlug = tag.toLowerCase().replace(/\s+/g, '-')
-const href = url(isEnglish ? `/en/tags/${tagSlug}/` : `/tags/${tagSlug}/`)
+const href = url(localizePath(`/tags/${tagSlug}/`, getLang(Astro.url)))
 ---
 
 <a href={href} aria-label={tag}>

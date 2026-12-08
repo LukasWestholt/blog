@@ -5,6 +5,8 @@ import BaseLayout from '@/layouts/BaseLayout'
 import Tag from '@/components/Tag'
 import ListRelatedPosts from '@/components/ListRelatedPosts'
 import { Image } from 'astro:assets'
+import { getLang } from '@/utils'
+import { t } from '@/data/ui'
 
 type Props = {
 	id: CollectionEntry<'blog'>['id']
@@ -15,13 +17,9 @@ type Props = {
 
 const { data, readTime, id, relatedPosts } = Astro.props
 
-const isEnglish = id.startsWith('en/')
+const lang = getLang(Astro.url)
 const githubBranch = import.meta.env.GITHUB_BRANCH || 'main'
 const githubEditUrl = `https://github.com/LukasWestholt/blog/edit/${githubBranch}/src/content/blog/${id}.md`
-const editLabel = isEnglish
-	? 'Spotted a typo or error? You can edit this article directly on GitHub.'
-	: 'Tippfehler oder Fehler entdeckt? Du kannst den Artikel direkt auf GitHub bearbeiten.'
-const relatedLabel = isEnglish ? 'Related Posts' : 'Ähnliche Beiträge'
 const { title, description, pubDate, heroImage, tags, author } = data
 
 const articleDate = pubDate.toISOString()
@@ -33,17 +31,25 @@ const articleDate = pubDate.toISOString()
 	image={heroImage?.src}
 	articleDate={articleDate}
 >
-	<article class='min-w-full md:py-4 sm:max-w-none md:max-w-none'>
+	<article
+		class='min-w-full md:py-4 sm:max-w-none md:max-w-none'
+		data-copy={t(lang, 'copy')}
+		data-copied={t(lang, 'copied')}
+		data-copy-code={t(lang, 'copyCode')}
+	>
 		<header class='mb-3 flex flex-col justify-center items-center gap-6'>
 			<div class='flex flex-col gap-2'>
 				<div class='flex items-center justify-center gap-x-1'>
 					{
 						author && (
-							<p class='text-center text-sm text-opacity-50 font-medium'>By {author} &bull;</p>
+							<p class='text-center text-sm text-opacity-50 font-medium'>
+								{t(lang, 'by')} {author} &bull;
+							</p>
 						)
 					}
 					<p class='text-center text-sm text-opacity-50'>
-						Published <FormattedDate date={pubDate} />
+						{t(lang, 'published')}
+						<FormattedDate date={pubDate} />
 					</p>
 					<p class='text-center text-sm text-opacity-50 font-bold'>
 						- {readTime}
@@ -70,7 +76,7 @@ const articleDate = pubDate.toISOString()
 						format='jpg'
 						loading='eager'
 						class='rounded-md w-full max-h-[300px]  md:max-h-[500px] my-8 object-cover'
-						alt={`img of ${title}`}
+						alt={`${t(lang, 'imageOf')} ${title}`}
 					/>
 				)
 			}
@@ -89,13 +95,13 @@ const articleDate = pubDate.toISOString()
 				rel='noopener noreferrer'
 				class='text-sm text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors'
 			>
-				{editLabel} ↗
+				{t(lang, 'editOnGithub')} ↗
 			</a>
 
 			{
 				relatedPosts.length > 0 && (
 					<div>
-						<h2 class='text-2xl font-semibold mb-6'>{relatedLabel}</h2>
+						<h2 class='text-2xl font-semibold mb-6'>{t(lang, 'relatedPosts')}</h2>
 						<ListRelatedPosts posts={relatedPosts} />
 					</div>
 				)
@@ -160,6 +166,12 @@ const articleDate = pubDate.toISOString()
 
 <script>
 	function initInlineCodeCopy() {
+		// Texte in der Seitensprache, vom Server an <article> gehängt (data-copy, …)
+		const texts = document.querySelector<HTMLElement>('article[data-copy]')?.dataset
+		const copy = texts?.copy ?? 'Copy'
+		const copied = texts?.copied ?? '✓ Copied'
+		const copyCode = texts?.copyCode ?? 'Copy code'
+
 		document.querySelectorAll('.prose code:not(pre code)').forEach((code) => {
 			if (code.parentElement?.classList.contains('inline-code-wrapper')) return
 
@@ -173,15 +185,15 @@ const articleDate = pubDate.toISOString()
 				'absolute -top-7 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded text-xs ' +
 				'bg-gray-800 text-white opacity-0 group-hover/code:opacity-100 ' +
 				'transition-opacity duration-150 pointer-events-none whitespace-nowrap z-10'
-			btn.textContent = 'Copy'
-			btn.setAttribute('aria-label', 'Copy code')
+			btn.textContent = copy
+			btn.setAttribute('aria-label', copyCode)
 			wrapper.appendChild(btn)
 
 			wrapper.addEventListener('click', async () => {
 				await navigator.clipboard.writeText(code.textContent ?? '')
-				btn.textContent = '✓ Copied'
+				btn.textContent = copied
 				setTimeout(() => {
-					btn.textContent = 'Copy'
+					btn.textContent = copy
 				}, 1500)
 			})
 		})

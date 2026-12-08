@@ -1,22 +1,18 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout'
 import TitlePage from '@/components/TitlePage'
-import { getTags, url } from '@/utils'
+import { getTags, url, langStaticPaths, localizePath, type Lang } from '@/utils'
+import { t } from '@/data/ui'
 
-export async function getStaticPaths() {
-	return [
-		// Deutsche Übersichtsseite (URL: /tags)
-		{ params: { lang: undefined } },
-		// Englische Übersichtsseite (URL: /en/tags)
-		{ params: { lang: 'en' } }
-	]
+// Tag-Übersicht je Sprache: /tags/ und /en/tags/
+export function getStaticPaths() {
+	return langStaticPaths()
 }
 
-const { lang } = Astro.params
-const currentLang = lang || 'de'
-const tags = await getTags(currentLang as 'de' | 'en' | 'all')
+const { lang } = Astro.props as { lang: Lang }
+const tags = await getTags(lang)
 
-const titleText = currentLang === 'en' ? 'All Tags' : 'Alle Tags'
+const titleText = t(lang, 'allTags')
 ---
 
 <BaseLayout title={titleText}>
@@ -27,7 +23,7 @@ const titleText = currentLang === 'en' ? 'All Tags' : 'Alle Tags'
 				const tagSlug = tag.toLowerCase().replace(/\s+/g, '-')
 				return (
 					<li>
-						<a href={url(`/${lang === 'en' ? 'en/' : ''}tags/${tagSlug}/`)} class='underline'>
+						<a href={url(localizePath(`/tags/${tagSlug}/`, lang))} class='underline'>
 							{tag}
 						</a>
 					</li>
