@@ -1,11 +1,11 @@
 ---
-import { cn, url, stripBase } from '@/utils'
+import { cn, url, stripBase, isEnglishPath } from '@/utils'
 import { getCategoryTranslation } from '@/data/categories'
 
 const { name = 'View All', activeCategory } = Astro.props
 const currentPath = stripBase(Astro.url.pathname)
 
-const isEnglish = currentPath.startsWith('/en/') || currentPath === '/en'
+const isEnglish = isEnglishPath(currentPath)
 
 const displayName = getCategoryTranslation(name, isEnglish ? 'en' : 'de')
 

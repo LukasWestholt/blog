@@ -5,10 +5,10 @@ import Search from '@/components/Search'
 import TagIcon from './icons/TagIcon.astro'
 import ToggleTheme from './ToggleTheme.astro'
 import { SOCIALNETWORKS } from '@/data/links'
-import { url, stripBase } from '@/utils'
+import { url, stripBase, isEnglishPath } from '@/utils'
 
 const currentPath = stripBase(Astro.url.pathname)
-const isEnglish = currentPath.startsWith('/en/') || currentPath === '/en'
+const isEnglish = isEnglishPath(currentPath)
 const tagsLink = url(isEnglish ? '/en/tags/' : '/tags/')
 ---
 

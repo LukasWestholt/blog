@@ -7,10 +7,12 @@ import ProviderAnimations from '@/components/ProviderAnimations'
 import TwSizeIndicator from '@/components/TwSizeIndicator'
 import EditBlog from '@/components/editBlog'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
+import { getLang, stripBase } from '@/utils'
 const { title, description, image, articleDate } = Astro.props
+const lang = getLang(stripBase(Astro.url.pathname))
 ---
 
-<html lang='en' class='scroll-smooth scroll-pt-16'>
+<html lang={lang} class='scroll-smooth scroll-pt-16'>
 	<head>
 		<BaseHead title={title} description={description} ogImage={image} articleDate={articleDate} />
 		<ProviderTheme />

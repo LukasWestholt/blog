@@ -2,11 +2,11 @@
 export interface Props {
 	tag: string
 }
-import { url, stripBase } from '@/utils'
+import { url, stripBase, isEnglishPath } from '@/utils'
 
 const { tag } = Astro.props
 const currentPath = stripBase(Astro.url.pathname)
-const isEnglish = currentPath.startsWith('/en/') || currentPath === '/en'
+const isEnglish = isEnglishPath(currentPath)
 const tagSlug = tag.toLowerCase().replace(/\s+/g, '-')
 const href = url(isEnglish ? `/en/tags/${tagSlug}/` : `/tags/${tagSlug}/`)
 ---
