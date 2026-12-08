@@ -16,10 +16,11 @@ export async function GET(context: APIContext) {
 	return rss({
 		title: siteConfig.title,
 		description: t(lang, 'siteDescription'),
-		site: context.site ?? siteConfig.site,
+		// mit Base, damit die Links auch in Previews (/preview/<branch>/) stimmen
+		site: new URL(import.meta.env.BASE_URL, context.site ?? siteConfig.site).href,
 		items: posts.map((post) => ({
 			...post.data,
-			// ohne führenden Slash: @astrojs/rss hängt ihn an site an (inkl. Pfad bei Previews)
+			// ohne führenden Slash: @astrojs/rss hängt den Pfad an site an
 			link: postPath(post.id).slice(1)
 		}))
 	})

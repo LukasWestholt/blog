@@ -30,6 +30,16 @@ const lang = getLang(Astro.url)
 		</main>
 		<TwSizeIndicator />
 		<EditBlog />
+		<script>
+			import { getLang } from '../utils/lang'
+
+			// Wechselt ein Link die Sprache, wird die Seite komplett neu geladen statt per View
+			// Transition getauscht: sonst behielten der stehende Kopfbereich (transition:persist)
+			// und die Suche die Texte der alten Sprache. Abbrechen = Astro lädt die Seite normal.
+			document.addEventListener('astro:before-preparation', (event) => {
+				if (getLang(event.to) !== document.documentElement.lang) event.preventDefault()
+			})
+		</script>
 		<style>
 			body {
 				margin-left: calc(100vw - 100%); /* prevent layout shift */
