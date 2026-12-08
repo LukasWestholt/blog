@@ -9,17 +9,21 @@ import { getLang } from '@/utils'
 import { t } from '@/data/ui'
 
 type Props = {
-	id: CollectionEntry<'blog'>['id']
+	// echter Pfad der Artikeldatei im Repo, z. B. "src/content/blog/kickerInterview.md"
+	filePath: CollectionEntry<'blog'>['filePath']
 	data: CollectionEntry<'blog'>['data']
 	readTime: string
 	relatedPosts: CollectionEntry<'blog'>[]
 }
 
-const { data, readTime, id, relatedPosts } = Astro.props
+const { data, readTime, filePath, relatedPosts } = Astro.props
 
 const lang = getLang(Astro.url)
 const githubBranch = import.meta.env.GITHUB_BRANCH || 'main'
-const githubEditUrl = `https://github.com/LukasWestholt/blog/edit/${githubBranch}/src/content/blog/${id}.md`
+// aus dem echten Dateipfad, nicht aus der ID: die ist kleingeschrieben und ohne Endung (.md/.mdx)
+const githubEditUrl = filePath
+	? `https://github.com/LukasWestholt/blog/edit/${githubBranch}/${filePath.replace(/^\.?\//, '')}`
+	: null
 const { title, description, pubDate, heroImage, tags, author } = data
 
 const articleDate = pubDate.toISOString()
@@ -89,14 +93,18 @@ const articleDate = pubDate.toISOString()
 		</div>
 
 		<footer class='mt-12 flex flex-col gap-10'>
-			<a
-				href={githubEditUrl}
-				target='_blank'
-				rel='noopener noreferrer'
-				class='text-sm text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors'
-			>
-				{t(lang, 'editOnGithub')} ↗
-			</a>
+			{
+				githubEditUrl && (
+					<a
+						href={githubEditUrl}
+						target='_blank'
+						rel='noopener noreferrer'
+						class='text-sm text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors'
+					>
+						{t(lang, 'editOnGithub')} ↗
+					</a>
+				)
+			}
 
 			{
 				relatedPosts.length > 0 && (

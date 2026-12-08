@@ -23,6 +23,6 @@ const readTime = formatReadingTime(remarkPluginFrontmatter?.minutesRead, lang)
 const relatedPosts = await getRelatedPosts(post, lang)
 ---
 
-<BlogPost id={post.id} data={post.data} readTime={readTime} relatedPosts={relatedPosts}>
+<BlogPost filePath={post.filePath} data={post.data} readTime={readTime} relatedPosts={relatedPosts}>
 	<Content />
 </BlogPost>
