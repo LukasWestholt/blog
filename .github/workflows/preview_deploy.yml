@@ -17,7 +17,8 @@ name: Preview Deploy
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened]
+    # 'edited' is needed so CI also runs when a PR is retargeted to main
+    types: [opened, synchronize, reopened, edited]
     branches:
       - main
 
