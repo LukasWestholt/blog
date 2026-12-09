@@ -12,7 +12,11 @@ const isEnglish = currentPath.startsWith('/en/') || currentPath === '/en'
 const tagsLink = url(isEnglish ? '/en/tags/' : '/tags/')
 ---
 
-<header class='relative flex items-center h-12 font-semibold'>
+<!-- bleibt beim Scrollen oben stehen; ::before malt den Hintergrund per Schatten über die ganze
+     Fensterbreite (ein Schatten macht die Seite nicht breiter, clip-path schneidet ihn oben und unten ab) -->
+<header
+	class="sticky top-0 z-40 flex items-center h-12 font-semibold before:content-[''] before:absolute before:inset-0 before:-z-10 before:bg-white before:shadow-[0_0_0_100vmax_white] before:[clip-path:inset(0_-100vmax)] dark:before:bg-[#0a0910] dark:before:shadow-[0_0_0_100vmax_#0a0910]"
+>
 	<a class='text-lg mr-auto' href={url(isEnglish ? '/en/' : '/')}>Home</a>
 
 	<div

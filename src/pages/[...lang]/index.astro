@@ -16,9 +16,8 @@ export async function getStaticPaths() {
 const { lang } = Astro.params
 const currentLang = lang || 'de'
 
-const MAX_POSTS = 5
-const allPosts = await getPosts(undefined, currentLang as 'de' | 'en')
-const posts = allPosts.slice(0, MAX_POSTS)
+// alle Beiträge; ListPosts blendet sie beim Scrollen nach und nach ein
+const posts = await getPosts(undefined, currentLang as 'de' | 'en')
 ---
 
 <BaseLayout title='Home'>
