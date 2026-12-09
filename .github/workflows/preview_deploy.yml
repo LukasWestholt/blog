@@ -17,12 +17,14 @@ name: Preview Deploy
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened]
+    # 'edited' is what fires when a PR is retargeted to main
+    types: [opened, synchronize, reopened, edited]
     branches:
       - main
 
 concurrency:
-  group: preview-${{ github.head_ref }}
+  # title/description edits get their own group so they don't cancel a real run
+  group: preview-${{ github.head_ref }}${{ github.event.action == 'edited' && !github.event.changes.base && format('-edit-{0}', github.run_id) || '' }}
   cancel-in-progress: true
 
 env:
@@ -32,6 +34,7 @@ jobs:
   quality:
     name: Quality gates
     runs-on: ubuntu-latest
+    if: github.event.action != 'edited' || github.event.changes.base
 
     steps:
       - name: Checkout repository
@@ -66,7 +69,7 @@ jobs:
   preview:
     name: Build and deploy preview
     runs-on: ubuntu-latest
-    if: github.actor != 'dependabot[bot]'
+    if: github.actor != 'dependabot[bot]' && (github.event.action != 'edited' || github.event.changes.base)
 
     steps:
       - name: Checkout repository
