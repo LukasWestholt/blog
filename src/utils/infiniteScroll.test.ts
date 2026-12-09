@@ -57,6 +57,19 @@ describe('revealInBatches', () => {
 		expect(t.visible()).toBe(6)
 	})
 
+	it('keeps enough batches visible to restore a scroll position', () => {
+		const t = setup(20)
+		t.items.forEach((item, i) =>
+			Object.assign(item, { getBoundingClientRect: () => ({ top: i * 100 }) })
+		)
+
+		revealInBatches(t.list, t.sentinel, 6, t.factory, 750)
+
+		expect(t.visible()).toBe(12)
+		t.scroll()
+		expect(t.visible()).toBe(18)
+	})
+
 	it('preloads before the sentinel is actually on screen', () => {
 		const t = setup(10)
 		revealInBatches(t.list, t.sentinel, 6, t.factory)
