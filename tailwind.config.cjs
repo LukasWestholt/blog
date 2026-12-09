@@ -7,7 +7,7 @@ module.exports = {
 	theme: {
 		extend: {
 			colors: {
-				white: '#f8f9fa'
+				page: '#f8f9fa'
 			},
 			fontFamily: {
 				body: ['Inter', ...defaultTheme.fontFamily.sans],

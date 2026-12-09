@@ -15,13 +15,13 @@ const tagsLink = url(localizePath('/tags/', lang))
 <!-- bleibt beim Scrollen oben stehen; ::before malt den Hintergrund per Schatten über die ganze
      Fensterbreite (ein Schatten macht die Seite nicht breiter, clip-path schneidet ihn oben und unten ab) -->
 <header
-	class="sticky top-0 z-40 flex items-center h-12 font-semibold before:content-[''] before:absolute before:inset-0 before:-z-10 before:bg-white before:shadow-[0_0_0_100vmax_white] before:[clip-path:inset(0_-100vmax)] dark:before:bg-[#0a0910] dark:before:shadow-[0_0_0_100vmax_#0a0910]"
+	class="sticky top-0 z-40 flex items-center h-12 font-semibold before:content-[''] before:absolute before:inset-0 before:-z-10 before:bg-page before:shadow-[0_0_0_100vmax_var(--color-page)] before:[clip-path:inset(0_-100vmax)] dark:before:bg-[#0a0910] dark:before:shadow-[0_0_0_100vmax_#0a0910]"
 >
 	<a class='text-lg mr-auto' href={url(localizePath('/', lang))}>{t(lang, 'home')}</a>
 
 	<div
 		id='astro-header-drawer'
-		class='shadow-sm rounded-l-lg md:bg-transparent dark:md:bg-transparent bg-white dark:bg-[#0a0910] md:shadow-none md:rounded-none md:border-none md:h-auto md:static absolute transition-transform duration-300 ease-in translate-x-96 md:translate-x-0 top-12 -right-5 pl-4 pt-6 pb-4 md:p-0 h-[200px] w-[200px] z-50'
+		class='shadow-sm rounded-l-lg md:bg-transparent dark:md:bg-transparent bg-page dark:bg-[#0a0910] md:shadow-none md:rounded-none md:border-none md:h-auto md:static absolute transition-transform duration-300 ease-in translate-x-96 md:translate-x-0 top-12 -right-5 pl-4 pt-6 pb-4 md:p-0 h-[200px] w-[200px] z-50'
 	>
 		<nav
 			class='flex h-full flex-col justify-between gap-12 text-left md:flex-row md:w-full md:gap-5'
