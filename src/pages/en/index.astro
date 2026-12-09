@@ -6,9 +6,8 @@ import BaseLayout from '@/layouts/BaseLayout'
 import { getPosts } from '@/utils'
 import { siteConfig } from '@/site-config'
 
-const MAX_POSTS = 5 // max number of posts to show on the home page
-const allPosts = await getPosts(undefined, 'en')
-const posts = allPosts.slice(0, MAX_POSTS)
+// all posts; ListPosts reveals them in batches while scrolling
+const posts = await getPosts(undefined, 'en')
 ---
 
 <BaseLayout title='Home'>
