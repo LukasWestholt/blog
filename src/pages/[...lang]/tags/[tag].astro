@@ -1,31 +1,25 @@
 ---
-import { getTags, getPostByTag } from '@/utils'
+import { getTags, getPostByTag, LANGS, langParam, getLang } from '@/utils'
 import { render } from 'astro:content'
 import PostCard from '@/components/PostCard'
+import { t } from '@/data/ui'
 
 import BaseLayout from '@/layouts/BaseLayout'
 
+// Seite je Tag und Sprache: /tags/<tag>/ und /en/tags/<tag>/
 export async function getStaticPaths() {
 	const paths = []
 
-	// Deine Hauptsprache (Deutsch) liegt auf dem Root-Pfad (lang: undefined)
-	// Englisch liegt unter /en/ (lang: 'en')
-	const locales = [
-		{ paramLang: undefined, funcLang: 'de' },
-		{ paramLang: 'en', funcLang: 'en' }
-	] as const
-
-	for (const locale of locales) {
-		// Nutze deine bestehende Funktion aus src/utils/post.ts für die jeweilige Sprache
-		const tags = await getTags(locale.funcLang)
+	for (const lang of LANGS) {
+		const tags = await getTags(lang)
 
 		for (const tag of tags) {
-			const posts = await getPostByTag(tag, locale.funcLang)
+			const posts = await getPostByTag(tag, lang)
 			const tagSlug = tag.toLowerCase().replace(/\s+/g, '-')
 
 			paths.push({
-				params: { lang: locale.paramLang, tag: tagSlug },
-				props: { posts, tagName: tag, currentLang: locale.funcLang }
+				params: { lang: langParam(lang), tag: tagSlug },
+				props: { posts, tagName: tag }
 			})
 		}
 	}
@@ -33,27 +27,17 @@ export async function getStaticPaths() {
 	return paths
 }
 
-const { posts, tagName, currentLang } = Astro.props
-
-function formatReadingTime(minutes: string | number | undefined, lang: string) {
-	if (!minutes) return ''
-	// Falls minutes ein String wie "5 min read" ist, extrahieren wir die Zahl
-	const parsed = typeof minutes === 'string' ? parseFloat(minutes) : minutes
-	if (isNaN(parsed)) return String(minutes) // Fallback, falls keine Zahl gefunden wird
-
-	const minutesRounded = Math.ceil(parsed)
-	if (lang === 'en') return `${minutesRounded} min read`
-	return `${minutesRounded} min Lesezeit`
-}
+const { posts, tagName } = Astro.props
+const lang = getLang(Astro.url)
 ---
 
 <BaseLayout
-	title={`Artikel zum Thema: ${tagName}`}
-	description={`Alle Blogposts mit dem Tag ${tagName}`}
+	title={`${t(lang, 'tagTitle')}: ${tagName}`}
+	description={`${t(lang, 'tagDescription')} ${tagName}`}
 >
 	<div class='py-8 max-w-3xl mx-auto px-4'>
 		<h1 class='text-3xl font-bold mb-8'>
-			{currentLang === 'en' ? 'All articles for the tag:' : 'Alle Artikel für das Tag:'}
+			{t(lang, 'tagHeading')}
 			<span class='text-blue-500 capitalize'>#{tagName}</span>
 		</h1>
 
@@ -61,8 +45,7 @@ function formatReadingTime(minutes: string | number | undefined, lang: string) {
 			{
 				posts.map(async (post) => {
 					const { remarkPluginFrontmatter } = await render(post)
-					const readTime = formatReadingTime(remarkPluginFrontmatter?.minutesRead, currentLang)
-					return <PostCard {...post} {readTime} />
+					return <PostCard {...post} readTime={remarkPluginFrontmatter?.minutesRead} />
 				})
 			}
 		</section>

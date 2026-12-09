@@ -12,13 +12,8 @@ import { siteConfig } from './src/data/site.config'
 export default defineConfig({
 	site: siteConfig.site,
 	base: process.env.ASTRO_BASE || '/',
-	i18n: {
-		defaultLocale: 'de',
-		locales: ['de', 'en'],
-		routing: {
-			prefixDefaultLocale: false
-		}
-	},
+	// Sprachen (/ = Deutsch, /en/ = Englisch) laufen über die [...lang]-Routen,
+	// siehe src/utils/lang.ts. Astros eigenes i18n-Routing wird bewusst nicht genutzt.
 	markdown: {
 		processor: unified({
 			remarkPlugins: [remarkReadingTime],

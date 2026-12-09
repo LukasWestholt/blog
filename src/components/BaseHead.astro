@@ -2,6 +2,16 @@
 import { siteConfig } from '@/site-config'
 import '../styles/global.css'
 import { ClientRouter } from 'astro:transitions'
+import {
+	url,
+	stripBase,
+	getLang,
+	langOfPath,
+	getOgLocale,
+	localizePath,
+	getTranslationPath
+} from '@/utils'
+import { t } from '@/data/ui'
 
 export interface Props {
 	title: string
@@ -10,13 +20,29 @@ export interface Props {
 	articleDate?: string | undefined
 }
 
-const { title, description = siteConfig.description, ogImage, articleDate } = Astro.props
+const lang = getLang(Astro.url)
+const { title, description = t(lang, 'siteDescription'), ogImage, articleDate } = Astro.props
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 const socialImageURL = new URL(ogImage ? ogImage : '/open-graph.png', Astro.url).href
 
 const titleSeparator = '•'
 
 const siteTitle = `${title} ${titleSeparator} ${siteConfig.title}`
+
+// hreflang: sagt Suchmaschinen, welche Seite die Übersetzung welcher ist (nur wenn es sie gibt)
+const currentPath = stripBase(Astro.url.pathname)
+const translationPath = await getTranslationPath(currentPath)
+const alternates = translationPath
+	? {
+			de: new URL(
+				url(langOfPath(currentPath) === 'de' ? currentPath : translationPath),
+				Astro.site
+			),
+			en: new URL(url(langOfPath(currentPath) === 'en' ? currentPath : translationPath), Astro.site)
+		}
+	: null
+// je Sprache ein eigener Feed: /rss.xml und /en/rss.xml
+const rssURL = url(localizePath('/rss.xml', lang))
 
 import { join } from 'path'
 import { AstroFont } from 'astro-font'
@@ -30,6 +56,15 @@ import { AstroFont } from 'astro-font'
 
 <!-- Canonical URL -->
 <link rel='canonical' href={canonicalURL} />
+{
+	alternates && (
+		<>
+			<link rel='alternate' hreflang='de' href={alternates.de} />
+			<link rel='alternate' hreflang='en' href={alternates.en} />
+			<link rel='alternate' hreflang='x-default' href={alternates.de} />
+		</>
+	)
+}
 
 <!-- Primary Meta Tags -->
 <title>{siteTitle}</title>
@@ -48,6 +83,7 @@ import { AstroFont } from 'astro-font'
 <meta property='og:title' content={title} />
 <meta property='og:description' content={description} />
 <meta property='og:image' content={socialImageURL} />
+<meta property='og:locale' content={getOgLocale(lang)} />
 {
 	articleDate && (
 		<>
@@ -65,7 +101,7 @@ import { AstroFont } from 'astro-font'
 <meta property='twitter:image' content={socialImageURL} />
 
 <!-- RSS auto-discovery -->
-<link rel='alternate' type='application/rss+xml' title={siteConfig.title} href='/rss.xml' />
+<link rel='alternate' type='application/rss+xml' title={siteConfig.title} href={rssURL} />
 
 <AstroFont
 	config={[

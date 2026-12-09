@@ -7,10 +7,12 @@ import ProviderAnimations from '@/components/ProviderAnimations'
 import TwSizeIndicator from '@/components/TwSizeIndicator'
 import EditBlog from '@/components/editBlog'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
+import { getLang } from '@/utils'
 const { title, description, image, articleDate } = Astro.props
+const lang = getLang(Astro.url)
 ---
 
-<html lang='en' class='scroll-smooth scroll-pt-16'>
+<html lang={lang} class='scroll-smooth scroll-pt-16'>
 	<head>
 		<BaseHead title={title} description={description} ogImage={image} articleDate={articleDate} />
 		<ProviderTheme />
@@ -28,6 +30,16 @@ const { title, description, image, articleDate } = Astro.props
 		</main>
 		<TwSizeIndicator />
 		<EditBlog />
+		<script>
+			import { getLang } from '../utils/lang'
+
+			// Wechselt ein Link die Sprache, wird die Seite komplett neu geladen statt per View
+			// Transition getauscht: sonst behielten der stehende Kopfbereich (transition:persist)
+			// und die Suche die Texte der alten Sprache. Abbrechen = Astro lädt die Seite normal.
+			document.addEventListener('astro:before-preparation', (event) => {
+				if (getLang(event.to) !== document.documentElement.lang) event.preventDefault()
+			})
+		</script>
 		<style>
 			body {
 				margin-left: calc(100vw - 100%); /* prevent layout shift */

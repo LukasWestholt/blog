@@ -1,25 +1,28 @@
 ---
-import { siteConfig } from '@/data/site.config'
 import TwitterColorIcon from './icons/TwitterColorIcon.astro'
 import LinkedinColorIcon from './icons/LinkedinColorIcon.astro'
-const message = siteConfig.shareMessage
+import { getLang } from '@/utils'
+import { t } from '@/data/ui'
+
+const lang = getLang(Astro.url)
+const message = t(lang, 'shareMessage')
 
 const URL = Astro.url.href
 ---
 
 <div class='flex flex-col gap-2'>
-	<span class='mb-1 font-bold text-2xl'>Share</span>
+	<span class='mb-1 font-bold text-2xl'>{t(lang, 'share')}</span>
 	<ul class='flex gap-3 text-black dark:text-white'>
 		<li>
 			<a
 				href={`https://twitter.com/intent/tweet?text=${message + ' ' + URL}`}
-				aria-label='Share on Twitter'><TwitterColorIcon /></a
+				aria-label={t(lang, 'shareOnTwitter')}><TwitterColorIcon /></a
 			>
 		</li>
 		<li>
 			<a
 				href={`https://www.linkedin.com/shareArticle?mini=true&url=${URL}`}
-				aria-label='Share on LinkedIn'
+				aria-label={t(lang, 'shareOnLinkedin')}
 			>
 				<LinkedinColorIcon /></a
 			>

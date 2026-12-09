@@ -7,7 +7,7 @@ vi.mock('astro:content', () => ({
 }))
 
 import { getCollection } from 'astro:content'
-import { GET } from '../rss.xml'
+import { GET } from '../[...lang]/rss.xml'
 
 const mockGetCollection = vi.mocked(getCollection)
 
@@ -32,8 +32,11 @@ function makePost(
 	} as unknown as CollectionEntry<'blog'>
 }
 
-function makeContext(): APIContext {
-	return { site: new URL('https://example.com/') } as unknown as APIContext
+function makeContext(lang?: 'de' | 'en'): APIContext {
+	return {
+		site: new URL('https://example.com/'),
+		props: lang ? { lang } : {}
+	} as unknown as APIContext
 }
 
 beforeEach(() => {
@@ -54,6 +57,33 @@ describe('GET() rss feed', () => {
 		const response = await GET(makeContext())
 		const xml = await response.text()
 		expect(xml).toContain('<link>https://example.com/post/foo/</link>')
+	})
+
+	it('links English posts to their /en/ URL', async () => {
+		mockGetCollection.mockResolvedValue([makePost('en/foo')])
+		const xml = await (await GET(makeContext('en'))).text()
+		expect(xml).toContain('<link>https://example.com/en/post/foo/</link>')
+	})
+
+	it('builds one feed per language, falling back to the other language', async () => {
+		mockGetCollection.mockResolvedValue([
+			makePost('both', { title: 'Beide DE' }),
+			makePost('en/both', { title: 'Both EN' }),
+			makePost('de-only', { title: 'Nur DE' }),
+			makePost('en/en-only', { title: 'Only EN' })
+		])
+
+		const de = await (await GET(makeContext('de'))).text()
+		expect(de).toContain('Beide DE')
+		expect(de).toContain('Nur DE')
+		expect(de).toContain('Only EN')
+		expect(de).not.toContain('Both EN')
+
+		const en = await (await GET(makeContext('en'))).text()
+		expect(en).toContain('Both EN')
+		expect(en).toContain('Only EN')
+		expect(en).toContain('Nur DE')
+		expect(en).not.toContain('Beide DE')
 	})
 
 	it('falls back to context.site when siteConfig has no site set', async () => {

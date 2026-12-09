@@ -5,11 +5,11 @@ import Search from '@/components/Search'
 import TagIcon from './icons/TagIcon.astro'
 import ToggleTheme from './ToggleTheme.astro'
 import { SOCIALNETWORKS } from '@/data/links'
-import { url, stripBase } from '@/utils'
+import { url, getLang, localizePath } from '@/utils'
+import { t } from '@/data/ui'
 
-const currentPath = stripBase(Astro.url.pathname)
-const isEnglish = currentPath.startsWith('/en/') || currentPath === '/en'
-const tagsLink = url(isEnglish ? '/en/tags/' : '/tags/')
+const lang = getLang(Astro.url)
+const tagsLink = url(localizePath('/tags/', lang))
 ---
 
 <!-- bleibt beim Scrollen oben stehen; ::before malt den Hintergrund per Schatten über die ganze
@@ -17,7 +17,7 @@ const tagsLink = url(isEnglish ? '/en/tags/' : '/tags/')
 <header
 	class="sticky top-0 z-40 flex items-center h-12 font-semibold before:content-[''] before:absolute before:inset-0 before:-z-10 before:bg-white before:shadow-[0_0_0_100vmax_white] before:[clip-path:inset(0_-100vmax)] dark:before:bg-[#0a0910] dark:before:shadow-[0_0_0_100vmax_#0a0910]"
 >
-	<a class='text-lg mr-auto' href={url(isEnglish ? '/en/' : '/')}>Home</a>
+	<a class='text-lg mr-auto' href={url(localizePath('/', lang))}>{t(lang, 'home')}</a>
 
 	<div
 		id='astro-header-drawer'
@@ -30,7 +30,8 @@ const tagsLink = url(isEnglish ? '/en/tags/' : '/tags/')
 				class='flex flex-col gap-4 md:flex-row md:border-r-2 border-black pr-4 dark:border-white'
 			>
 				<HeaderLink href={tagsLink} class='flex items-center gap-1 text-2xl md:text-base'>
-					<TagIcon /> Tags
+					<TagIcon />
+					{t(lang, 'tags')}
 				</HeaderLink>
 			</div>
 
@@ -53,7 +54,7 @@ const tagsLink = url(isEnglish ? '/en/tags/' : '/tags/')
 		<ToggleTheme />
 		<button id='astro-header-drawer-button' type='button' class='md:ml-6 md:hidden'>
 			<MenuIcon />
-			<span class='sr-only'>Show Menu</span>
+			<span class='sr-only'>{t(lang, 'showMenu')}</span>
 		</button>
 	</div>
 </header>

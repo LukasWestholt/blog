@@ -1,32 +1,21 @@
 ---
-import { cn, url, stripBase } from '@/utils'
+import { cn, url, stripBase, stripLang, getLang, localizePath } from '@/utils'
 import { getCategoryTranslation } from '@/data/categories'
 
+// name 'View All' = Link auf die Startseite mit allen Beiträgen
 const { name = 'View All', activeCategory } = Astro.props
-const currentPath = stripBase(Astro.url.pathname)
+const lang = getLang(Astro.url)
+const isViewAll = name === 'View All'
 
-const isEnglish = currentPath.startsWith('/en/') || currentPath === '/en'
-
-const displayName = getCategoryTranslation(name, isEnglish ? 'en' : 'de')
+const displayName = getCategoryTranslation(name, lang)
 
 // Kategorie-Slug erstellen (aus "Football Manager" wird "football-manager")
 const categorySlug = name.toLowerCase().replace(/\s+/g, '-')
 
-const isActive =
-	activeCategory?.toLocaleLowerCase() === categorySlug ||
-	(currentPath === '/' && name === 'View All') ||
-	(currentPath === '/en/' && name === 'View All')
+const isHome = stripLang(stripBase(Astro.url.pathname)) === '/'
+const isActive = activeCategory?.toLocaleLowerCase() === categorySlug || (isHome && isViewAll)
 
-// Die korrekte URL aufbauen (mit oder ohne /en)
-const href = url(
-	name === 'View All'
-		? isEnglish
-			? '/en/'
-			: '/'
-		: isEnglish
-			? `/en/category/${categorySlug}/1`
-			: `/category/${categorySlug}/1`
-)
+const href = url(localizePath(isViewAll ? '/' : `/category/${categorySlug}/1`, lang))
 ---
 
 <a

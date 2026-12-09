@@ -1,14 +1,18 @@
 ---
+import { getLang, getLocale } from '@/utils'
+
 export interface Props {
 	date: Date
 }
 
 const { date } = Astro.props
+// Datum im Format der Seitensprache: "4. Dez. 2026" bzw. "Dec 4, 2026"
+const locale = getLocale(getLang(Astro.url))
 ---
 
 <time class='text-sm font-bold text-opacity-60' datetime={date.toISOString()}>
 	{
-		date.toLocaleDateString('en-us', {
+		date.toLocaleDateString(locale, {
 			year: 'numeric',
 			month: 'short',
 			day: 'numeric'
