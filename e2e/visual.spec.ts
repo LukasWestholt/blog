@@ -27,6 +27,7 @@ for (const path of sitePaths()) {
 		await page.goto(path)
 		await loadEverything(page)
 		const name = path.replace(/^\/|\/$/g, '').replaceAll('/', '_') || 'home'
-		await expect(page).toHaveScreenshot(`${name}.png`, { fullPage: true })
+		// long pages can take more than the default 5s when all workers are busy
+		await expect(page).toHaveScreenshot(`${name}.png`, { fullPage: true, timeout: 20_000 })
 	})
 }

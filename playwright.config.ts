@@ -13,8 +13,7 @@ export default defineConfig({
 	// baselines are generated from the base branch on every run, never committed
 	snapshotPathTemplate: '.e2e/snapshots/{projectName}/{arg}{ext}',
 	expect: {
-		// long pages can take more than the default 5s when all workers are busy
-		toHaveScreenshot: { maxDiffPixels: 50, timeout: 20_000 }
+		toHaveScreenshot: { maxDiffPixels: 50 }
 	},
 	use: {
 		...devices['Desktop Chrome'],
