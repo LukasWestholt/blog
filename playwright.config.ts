@@ -6,6 +6,8 @@ const dist = process.env.E2E_DIST ?? 'dist'
 export default defineConfig({
 	testDir: 'e2e',
 	fullyParallel: true,
+	// Playwright only uses half the cores by default
+	workers: process.env.CI ? '100%' : undefined,
 	forbidOnly: !!process.env.CI,
 	reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
 	// baselines are generated from the base branch on every run, never committed
