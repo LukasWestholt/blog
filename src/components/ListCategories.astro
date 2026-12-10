@@ -8,18 +8,11 @@ const { activeCategory } = Astro.props
 
 <!-- bleibt beim Scrollen direkt unter dem Header stehen; ::before malt den Hintergrund per Schatten über die ganze
      Fensterbreite (ein Schatten macht die Seite nicht breiter, clip-path schneidet ihn oben und unten ab) -->
-<div
-	class="sticky top-12 z-30 -mt-3 pt-3 flex flex-wrap min-w-full gap-5 before:content-[''] before:absolute before:inset-0 before:-z-50 before:bg-page before:shadow-[0_0_0_100vmax_var(--color-page)] before:[clip-path:inset(0_-100vmax)] dark:before:bg-[#0a0910] dark:before:shadow-[0_0_0_100vmax_#0a0910]"
->
+<div class="sticky top-12 z-30 -mt-3 pt-3 flex flex-wrap min-w-full gap-5 before:content-[''] before:absolute before:inset-0 before:-z-50 before:bg-page before:shadow-[0_0_0_100vmax_var(--color-page)] before:[clip-path:inset(0_-100vmax)] dark:before:bg-[#0a0910] dark:before:shadow-[0_0_0_100vmax_#0a0910]">
 	<Category />
-	{
-		categories.map((category: string) => (
-			<Category name={category} activeCategory={activeCategory} />
-		))
-	}
+	{categories.map((category: string) => (
+		<Category name={category} activeCategory={activeCategory} />
+	))}
 
-	<div
-		class='hidden sm:block absolute w-full bottom-0 border-b-2 border-gray-200 -z-40 dark:border-gray-600'
-	>
-	</div>
+	<div class='hidden sm:block absolute w-full bottom-0 border-b-2 border-gray-200 -z-40 dark:border-gray-600'></div>
 </div>

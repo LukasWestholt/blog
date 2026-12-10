@@ -18,17 +18,15 @@ const titleText = t(lang, 'allTags')
 <BaseLayout title={titleText}>
 	<TitlePage title={titleText} />
 	<ul class='flex flex-wrap gap-4'>
-		{
-			tags.map((tag) => {
-				const tagSlug = tag.toLowerCase().replace(/\s+/g, '-')
-				return (
-					<li>
-						<a href={url(localizePath(`/tags/${tagSlug}/`, lang))} class='underline'>
-							{tag}
-						</a>
-					</li>
-				)
-			})
-		}
+		{tags.map((tag) => {
+			const tagSlug = tag.toLowerCase().replace(/\s+/g, '-')
+			return (
+				<li>
+					<a href={url(localizePath(`/tags/${tagSlug}/`, lang))} class='underline'>
+						{tag}
+					</a>
+				</li>
+			)
+		})}
 	</ul>
 </BaseLayout>
