@@ -54,7 +54,7 @@
 		"@playwright/test": "^1.65.2",
 		"@tailwindcss/typography": "0.5.20",
 		"@tailwindcss/vite": "4.3.3",
-		"@types/node": "^26.2.0",
+		"@types/node": "^26.6.11",
 		"@typescript-eslint/parser": "^8.74.0",
 		"@vitest/coverage-v8": "4.1.10",
 		"clsx": "2.1.1",
