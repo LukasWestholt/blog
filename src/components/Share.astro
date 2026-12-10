@@ -16,16 +16,18 @@ const URL = Astro.url.href
 		<li>
 			<a
 				href={`https://twitter.com/intent/tweet?text=${message + ' ' + URL}`}
-				aria-label={t(lang, 'shareOnTwitter')}><TwitterColorIcon /></a
+				aria-label={t(lang, 'shareOnTwitter')}
 			>
+				<TwitterColorIcon />
+			</a>
 		</li>
 		<li>
 			<a
 				href={`https://www.linkedin.com/shareArticle?mini=true&url=${URL}`}
 				aria-label={t(lang, 'shareOnLinkedin')}
 			>
-				<LinkedinColorIcon /></a
-			>
+				<LinkedinColorIcon />
+			</a>
 		</li>
 	</ul>
 </div>

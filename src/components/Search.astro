@@ -27,22 +27,21 @@ const lang = getLang(Astro.url)
 			<button
 				data-close-modal
 				class='ms-auto cursor-pointer rounded-full bg-black text-white px-4 py-2 dark:bg-white dark:text-black'
-				>{t(lang, 'close')}</button
 			>
-			{
-				import.meta.env.DEV ? (
-					<div class='mx-auto text-center dark:text-white'>
-						<p>
-							Search is only available in production builds. <br />
-							Try building and previewing the site to test it out locally.
-						</p>
-					</div>
-				) : (
-					<div class='search-container dark:text-white'>
-						<div id='pagefind__search' />
-					</div>
-				)
-			}
+				{t(lang, 'close')}
+			</button>
+			{import.meta.env.DEV ? (
+				<div class='mx-auto text-center dark:text-white'>
+					<p>
+						Search is only available in production builds. <br />
+						Try building and previewing the site to test it out locally.
+					</p>
+				</div>
+			) : (
+				<div class='search-container dark:text-white'>
+					<div id='pagefind__search' />
+				</div>
+			)}
 		</div>
 	</dialog>
 </site-search>

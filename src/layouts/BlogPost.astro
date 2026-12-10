@@ -44,46 +44,39 @@ const articleDate = pubDate.toISOString()
 		<header class='mb-3 flex flex-col justify-center items-center gap-6'>
 			<div class='flex flex-col gap-2'>
 				<div class='flex items-center justify-center gap-x-1'>
-					{
-						author && (
-							<p class='text-center text-sm text-opacity-50 font-medium'>
-								{t(lang, 'by')} {author} &bull;
-							</p>
-						)
-					}
+					{author && (
+						<p class='text-center text-sm text-opacity-50 font-medium'>
+							{t(lang, 'by')} {author} &bull;
+						</p>
+					)}
 					<p class='text-center text-sm text-opacity-50'>
-						{t(lang, 'published')}{' '}
-						<FormattedDate date={pubDate} />
+						{t(lang, 'published')} <FormattedDate date={pubDate} />
 					</p>
-					<p class='text-center text-sm text-opacity-50 font-bold'>
-						- {readTime}
-					</p>
+					<p class='text-center text-sm text-opacity-50 font-bold'>- {readTime}</p>
 				</div>
-				<h1 class='text-center text-4xl md:text-6xl md:pb-2.5 font-semibold'>
-					{title}
-				</h1>
+				<h1 class='text-center text-4xl md:text-6xl md:pb-2.5 font-semibold'>{title}</h1>
 			</div>
 
 			<div class='flex flex-wrap justify-center items-center gap-2 gap-y-4 md:gap-5'>
-				{tags.map((tag) => <Tag tag={tag} />)}
+				{tags.map((tag) => (
+					<Tag tag={tag} />
+				))}
 			</div>
 		</header>
 
 		<>
-			{
-				heroImage && (
-					<Image
-						src={heroImage}
-						width={1000}
-						height={500}
-						quality={100}
-						format='jpg'
-						loading='eager'
-						class='rounded-md w-full max-h-[300px]  md:max-h-[500px] my-8 object-cover'
-						alt={`${t(lang, 'imageOf')} ${title}`}
-					/>
-				)
-			}
+			{heroImage && (
+				<Image
+					src={heroImage}
+					width={1000}
+					height={500}
+					quality={100}
+					format='jpg'
+					loading='eager'
+					class='rounded-md w-full max-h-[300px] md:max-h-[500px] my-8 object-cover'
+					alt={`${t(lang, 'imageOf')} ${title}`}
+				/>
+			)}
 		</>
 
 		<hr />
@@ -93,27 +86,23 @@ const articleDate = pubDate.toISOString()
 		</div>
 
 		<footer class='mt-12 flex flex-col gap-10'>
-			{
-				githubEditUrl && (
-					<a
-						href={githubEditUrl}
-						target='_blank'
-						rel='noopener noreferrer'
-						class='text-sm text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors'
-					>
-						{t(lang, 'editOnGithub')} ↗
-					</a>
-				)
-			}
+			{githubEditUrl && (
+				<a
+					href={githubEditUrl}
+					target='_blank'
+					rel='noopener noreferrer'
+					class='text-sm text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors'
+				>
+					{t(lang, 'editOnGithub')} ↗
+				</a>
+			)}
 
-			{
-				relatedPosts.length > 0 && (
-					<div>
-						<h2 class='text-2xl font-semibold mb-6'>{t(lang, 'relatedPosts')}</h2>
-						<ListRelatedPosts posts={relatedPosts} />
-					</div>
-				)
-			}
+			{relatedPosts.length > 0 && (
+				<div>
+					<h2 class='text-2xl font-semibold mb-6'>{t(lang, 'relatedPosts')}</h2>
+					<ListRelatedPosts posts={relatedPosts} />
+				</div>
+			)}
 		</footer>
 	</article>
 </BaseLayout>

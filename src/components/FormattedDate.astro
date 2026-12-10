@@ -11,11 +11,9 @@ const locale = getLocale(getLang(Astro.url))
 ---
 
 <time class='text-sm font-bold text-opacity-60' datetime={date.toISOString()}>
-	{
-		date.toLocaleDateString(locale, {
-			year: 'numeric',
-			month: 'short',
-			day: 'numeric'
-		})
-	}
+	{date.toLocaleDateString(locale, {
+		year: 'numeric',
+		month: 'short',
+		day: 'numeric'
+	})}
 </time>
