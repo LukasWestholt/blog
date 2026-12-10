@@ -15,6 +15,15 @@ rm -rf .e2e
 mkdir .e2e
 cp -r "$base_dir/dist" .e2e/base-dist
 
+# identical output can't look different. The search index varies between builds,
+# but the search is never open in a screenshot
+if diff -rq --exclude=pagefind .e2e/base-dist dist >/dev/null; then
+	echo "Build output is identical to $base_ref, skipping screenshots."
+	exit 0
+fi
+
+pnpm exec playwright install --only-shell chromium
+
 # both runs take the page list from the base, so a page that disappears fails the comparison
 export E2E_PAGES_DIST=.e2e/base-dist
 
