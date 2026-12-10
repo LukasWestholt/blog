@@ -20,6 +20,10 @@ export function verifyHostKey(pinnedKey: Buffer, presentedKey: Buffer): boolean 
 
 export async function connect(config: SftpCredentials): Promise<SftpClient> {
 	const client = new SftpClient()
+	// We upload CONCURRENCY files at once over this one connection, and each upload
+	// adds an error listener to it until it's done. Plus the library's own one,
+	// that's 11, so Node (limit: 10) would warn about a memory leak we don't have.
+	client.client.setMaxListeners(CONCURRENCY + 1)
 	await client.connect({
 		host: config.sftpHost,
 		port: config.sftpPort,
