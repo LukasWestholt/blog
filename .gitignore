@@ -5,6 +5,11 @@ dist/
 # test coverage reports
 coverage/
 
+# playwright
+.e2e/
+test-results/
+playwright-report/
+
 # dependencies
 node_modules/
 

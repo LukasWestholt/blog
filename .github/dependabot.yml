@@ -47,6 +47,7 @@ updates:
         patterns:
           - "vitest"
           - "@vitest/*"
+          - "@playwright/test"
         update-types:
           - "minor"
           - "patch"
