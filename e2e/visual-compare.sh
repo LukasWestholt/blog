@@ -15,8 +15,9 @@ rm -rf .e2e
 mkdir .e2e
 cp -r "$base_dir/dist" .e2e/base-dist
 
-# builds are reproducible, so identical output can't look different
-if diff -rq .e2e/base-dist dist >/dev/null; then
+# identical output can't look different. The search index varies between builds,
+# but the search is never open in a screenshot
+if diff -rq --exclude=pagefind .e2e/base-dist dist >/dev/null; then
 	echo "Build output is identical to $base_ref, skipping screenshots."
 	exit 0
 fi
