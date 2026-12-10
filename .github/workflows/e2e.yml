@@ -56,7 +56,7 @@ jobs:
     name: Visual comparison with main
     runs-on: ubuntu-latest
     # content and design PRs are supposed to look different, dependency updates are not
-    if: startsWith(github.head_ref, 'dependabot/')
+    if: true # TEMP
 
     steps:
       - name: Checkout repository
