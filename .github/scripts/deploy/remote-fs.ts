@@ -20,6 +20,9 @@ export function verifyHostKey(pinnedKey: Buffer, presentedKey: Buffer): boolean 
 
 export async function connect(config: SftpCredentials): Promise<SftpClient> {
 	const client = new SftpClient()
+	// Every in-flight transfer listens on the one shared connection, next to the
+	// library's own listener. That's not a leak, so lift Node's limit of 10.
+	client.client.setMaxListeners(CONCURRENCY + 1)
 	await client.connect({
 		host: config.sftpHost,
 		port: config.sftpPort,
