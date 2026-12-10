@@ -5,7 +5,16 @@ import { defineConfig } from 'eslint/config'
 
 export default defineConfig(
 	{
-		ignores: ['dist', '.astro', 'node_modules', 'pnpm-lock.yaml', 'coverage']
+		ignores: [
+			'dist',
+			'.astro',
+			'node_modules',
+			'pnpm-lock.yaml',
+			'coverage',
+			'.e2e',
+			'test-results',
+			'playwright-report'
+		]
 	},
 	tseslint.configs.recommended,
 	eslintPluginAstro.configs.recommended,

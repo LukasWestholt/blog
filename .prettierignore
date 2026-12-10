@@ -6,3 +6,6 @@ pnpm-lock.yaml
 .github/dependabot.yml
 .github/FUNDING.yml
 .changeset
+.e2e
+test-results
+playwright-report

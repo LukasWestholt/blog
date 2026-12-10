@@ -34,6 +34,8 @@
 		"deploy": "node .github/scripts/deploy.ts",
 		"test": "vitest run",
 		"test:coverage": "vitest run --coverage",
+		"test:e2e": "playwright test --project=smoke",
+		"test:visual": "./e2e/visual-compare.sh",
 		"pre-commit": "lint-staged",
 		"prepare": "husky"
 	},
@@ -49,6 +51,7 @@
 		"@astrojs/mdx": "8.1.6",
 		"@astrojs/sitemap": "3.7.7",
 		"@pagefind/default-ui": "^1.5.2",
+		"@playwright/test": "^1.65.2",
 		"@tailwindcss/typography": "0.5.20",
 		"@tailwindcss/vite": "4.3.3",
 		"@types/node": "^26.2.0",
