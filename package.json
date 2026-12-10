@@ -52,7 +52,6 @@
 		"@tailwindcss/typography": "0.5.20",
 		"@tailwindcss/vite": "4.3.3",
 		"@types/node": "^26.2.0",
-		"@types/ssh2-sftp-client": "^9.0.6",
 		"@typescript-eslint/parser": "^8.74.0",
 		"@vitest/coverage-v8": "4.1.10",
 		"clsx": "2.1.1",
