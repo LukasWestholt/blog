@@ -47,6 +47,16 @@ describe('revealInBatches', () => {
 		expect(t.calls).toEqual(['observe'])
 	})
 
+	it('does not count a script between the posts as one of them', () => {
+		const t = setup(7)
+		const script = { tagName: 'SCRIPT', style: { display: '' } }
+		;(t.list.children as unknown as object[]) = [t.items[0], script, ...t.items.slice(1)]
+
+		revealInBatches(t.list, t.sentinel, 6, t.factory)
+
+		expect(t.visible()).toBe(6)
+	})
+
 	it('preloads before the sentinel is actually on screen', () => {
 		const t = setup(10)
 		revealInBatches(t.list, t.sentinel, 6, t.factory)

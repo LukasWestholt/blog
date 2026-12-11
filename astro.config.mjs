@@ -8,10 +8,16 @@ import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import { remarkReadingTime } from './src/utils/readTime.ts'
 import { siteConfig } from './src/data/site.config'
 
+const base = process.env.ASTRO_BASE || '/'
+
 // https://astro.build/config
 export default defineConfig({
 	site: siteConfig.site,
-	base: process.env.ASTRO_BASE || '/',
+	base,
+	redirects: {
+		// Astro doesn't prefix the base to redirect targets
+		'/post/projectbluelock24': `${base.replace(/\/$/, '')}/post/projectbluelock26/`
+	},
 	// Sprachen (/ = Deutsch, /en/ = Englisch) laufen über die [...lang]-Routen,
 	// siehe src/utils/lang.ts. Astros eigenes i18n-Routing wird bewusst nicht genutzt.
 	markdown: {
