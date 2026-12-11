@@ -8,18 +8,25 @@ const defaultFactory: ObserverFactory = (cb, options) => new IntersectionObserve
 /**
  * Hides everything past the first `batch` children of `list` and reveals the next
  * `batch` each time `sentinel` scrolls into view. Returns false if there was nothing to do.
+ * Batches starting above `restoreBottom` (px from the viewport top) stay visible, otherwise
+ * going back would shrink the page and lose the scroll position.
  */
 export function revealInBatches(
 	list: HTMLElement,
 	sentinel: HTMLElement,
 	batch: number,
-	createObserver: ObserverFactory = defaultFactory
+	createObserver: ObserverFactory = defaultFactory,
+	restoreBottom = 0
 ): boolean {
-	const items = Array.from(list.children) as HTMLElement[]
-	if (items.length <= batch) return false
+	// Astro puts a component's <script> right next to its first instance, i.e. into the list
+	const items = (Array.from(list.children) as HTMLElement[]).filter((el) => el.tagName !== 'SCRIPT')
+	const needed = restoreBottom
+		? items.filter((el) => el.getBoundingClientRect().top < restoreBottom).length
+		: 0
+	let shown = Math.max(1, Math.ceil(needed / batch)) * batch
+	if (items.length <= shown) return false
 
-	let shown = batch
-	items.slice(batch).forEach((el) => (el.style.display = 'none'))
+	items.slice(shown).forEach((el) => (el.style.display = 'none'))
 
 	const observer = createObserver(
 		(entries) => {
