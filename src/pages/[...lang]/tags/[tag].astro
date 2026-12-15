@@ -42,12 +42,10 @@ const lang = getLang(Astro.url)
 		</h1>
 
 		<section class='grid grid-cols-1 md:grid-cols-2 gap-8'>
-			{
-				posts.map(async (post) => {
-					const { remarkPluginFrontmatter } = await render(post)
-					return <PostCard {...post} readTime={remarkPluginFrontmatter?.minutesRead} />
-				})
-			}
+			{posts.map(async (post) => {
+				const { remarkPluginFrontmatter } = await render(post)
+				return <PostCard {...post} readTime={remarkPluginFrontmatter?.minutesRead} />
+			})}
 		</section>
 	</div>
 </BaseLayout>

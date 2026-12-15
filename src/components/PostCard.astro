@@ -20,20 +20,18 @@ const postUrl = url(postPath(id))
 
 <article class='grid grid-rows-[300px_auto] md:grid-rows-[300px_220px] min-h-full group'>
 	<a class='relative overflow-hidden' href={postUrl}>
-		{
-			heroImage ? (
-				<Image
-					src={heroImage}
-					width={600}
-					height={300}
-					format='webp'
-					class='h-full min-w-full object-cover hover:scale-[101%] transition-all duration-200 rounded-[2px]'
-					alt={`${t(lang, 'imageOf')} ${title}`}
-				/>
-			) : (
-				<div class='h-full min-w-full bg-neutral-200 dark:bg-neutral-800 rounded-[2px]' />
-			)
-		}
+		{heroImage ? (
+			<Image
+				src={heroImage}
+				width={600}
+				height={300}
+				format='webp'
+				class='h-full min-w-full object-cover hover:scale-[101%] transition-all duration-200 rounded-[2px]'
+				alt={`${t(lang, 'imageOf')} ${title}`}
+			/>
+		) : (
+			<div class='h-full min-w-full bg-neutral-200 dark:bg-neutral-800 rounded-[2px]' />
+		)}
 
 		<div class='z-10 absolute bottom-0 w-full h-20'>
 			<div class='-z-10 absolute bottom-0 glass w-full min-h-full'></div>
@@ -56,9 +54,7 @@ const postUrl = url(postPath(id))
 				</a>
 			</div>
 
-			<p
-				class='overflow-hidden line-clamp-3 text-gray-700 dark:text-white mb-5 font-normal md:pr-[15%]'
-			>
+			<p class='overflow-hidden line-clamp-3 text-gray-700 dark:text-white mb-5 font-normal md:pr-[15%]'>
 				{description}
 			</p>
 		</div>
@@ -70,9 +66,9 @@ const postUrl = url(postPath(id))
 				aria-label={`${t(lang, 'goTo')} ${title}`}
 			>
 				{t(lang, 'readPost')}
-				<span class='mt-px group-hover:rotate-45 transition-transform duration-250 ease-in-out'
-					><ArrowUp width='18' height='18' /></span
-				>
+				<span class='mt-px group-hover:rotate-45 transition-transform duration-250 ease-in-out'>
+					<ArrowUp width='18' height='18' />
+				</span>
 			</a>
 		</footer>
 	</div>

@@ -14,36 +14,34 @@ const lang = getLang(Astro.url)
 ---
 
 <section class={cn(`flex flex-col md:flex-row sm:justify-between gap-8`)}>
-	{
-		posts.length > 0 ? (
-			posts.map((post) => {
-				const postUrl = url(postPath(post.id))
-				return (
-					<div class='flex flex-wrap gap-2'>
-						<div class='min-h-full'>
-							{post.data.heroImage ? (
-								<Image
-									src={post.data.heroImage}
-									width={200}
-									height={200}
-									format='webp'
-									class='w-16 h-16 object-cover rounded-full'
-									alt={`${t(lang, 'imageOf')} ${post.data.title}`}
-								/>
-							) : (
-								<div class='w-16 h-16 rounded-full bg-neutral-200 dark:bg-neutral-800' />
-							)}
-						</div>
-						<header class='flex justify-center items-center'>
-							<a class='font-medium hover:underline' href={postUrl}>
-								{post.data.title}
-							</a>
-						</header>
+	{posts.length > 0 ? (
+		posts.map((post) => {
+			const postUrl = url(postPath(post.id))
+			return (
+				<div class='flex flex-wrap gap-2'>
+					<div class='min-h-full'>
+						{post.data.heroImage ? (
+							<Image
+								src={post.data.heroImage}
+								width={200}
+								height={200}
+								format='webp'
+								class='w-16 h-16 object-cover rounded-full'
+								alt={`${t(lang, 'imageOf')} ${post.data.title}`}
+							/>
+						) : (
+							<div class='w-16 h-16 rounded-full bg-neutral-200 dark:bg-neutral-800' />
+						)}
 					</div>
-				)
-			})
-		) : (
-			<span class='text-gray-500'>{t(lang, 'noRelatedPosts')}</span>
-		)
-	}
+					<header class='flex justify-center items-center'>
+						<a class='font-medium hover:underline' href={postUrl}>
+							{post.data.title}
+						</a>
+					</header>
+				</div>
+			)
+		})
+	) : (
+		<span class='text-gray-500'>{t(lang, 'noRelatedPosts')}</span>
+	)}
 </section>

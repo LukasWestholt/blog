@@ -21,15 +21,11 @@ const { posts, FirstBig = false, batch = 6 } = Astro.props
 		FirstBig && `md:[&>*:first-child]:col-span-2`
 	)}
 >
-	{
-		posts.map(async (post) => {
-			const { remarkPluginFrontmatter } = await render(post)
+	{posts.map(async (post) => {
+		const { remarkPluginFrontmatter } = await render(post)
 
-			return (
-				<PostCard id={post.id} data={post.data} readTime={remarkPluginFrontmatter.minutesRead} />
-			)
-		})
-	}
+		return <PostCard id={post.id} data={post.data} readTime={remarkPluginFrontmatter.minutesRead} />
+	})}
 </section>
 <div data-infinite-sentinel aria-hidden='true' class='h-px'></div>
 

@@ -10,18 +10,16 @@ const translationPath = await getTranslationPath(stripBase(Astro.url.pathname))
 ---
 
 <div class='flex justify-end w-full'>
-	{
-		translationPath ? (
-			<a
-				href={url(translationPath)}
-				class='inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-neutral-200 dark:border-neutral-700 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors'
-			>
-				{t(lang, 'readInOtherLang')}
-			</a>
-		) : (
-			<span class='inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-neutral-200 dark:border-neutral-700 rounded-lg text-neutral-400 dark:text-neutral-500 cursor-not-allowed select-none'>
-				{t(lang, 'notTranslated')}
-			</span>
-		)
-	}
+	{translationPath ? (
+		<a
+			href={url(translationPath)}
+			class='inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-neutral-200 dark:border-neutral-700 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors'
+		>
+			{t(lang, 'readInOtherLang')}
+		</a>
+	) : (
+		<span class='inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-neutral-200 dark:border-neutral-700 rounded-lg text-neutral-400 dark:text-neutral-500 cursor-not-allowed select-none'>
+			{t(lang, 'notTranslated')}
+		</span>
+	)}
 </div>
