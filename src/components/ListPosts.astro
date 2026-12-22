@@ -40,10 +40,15 @@ const { posts, FirstBig = false, batch = 6 } = Astro.props
 	// werden sie schrittweise eingeblendet, sobald man ans Ende der Liste scrollt.
 	// 'astro:page-load' statt 'DOMContentLoaded' wegen View Transitions.
 	document.addEventListener('astro:page-load', () => {
+		// von Astro gespeicherte Scrollposition, nach "Zurück" größer als 0
+		const savedY: number = history.state?.scrollY ?? 0
+		const restoreBottom = savedY && savedY + window.innerHeight - window.scrollY
+
 		for (const list of document.querySelectorAll<HTMLElement>('[data-infinite]')) {
 			const sentinel = list.nextElementSibling
 			if (!(sentinel instanceof HTMLElement)) continue
-			revealInBatches(list, sentinel, Number(list.dataset.infinite) || 6)
+			const batch = Number(list.dataset.infinite) || 6
+			revealInBatches(list, sentinel, batch, undefined, restoreBottom)
 		}
 	})
 </script>
