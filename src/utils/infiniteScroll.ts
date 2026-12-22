@@ -15,7 +15,8 @@ export function revealInBatches(
 	batch: number,
 	createObserver: ObserverFactory = defaultFactory
 ): boolean {
-	const items = Array.from(list.children) as HTMLElement[]
+	// Astro puts a component's <script> right next to its first instance, i.e. into the list
+	const items = (Array.from(list.children) as HTMLElement[]).filter((el) => el.tagName !== 'SCRIPT')
 	if (items.length <= batch) return false
 
 	let shown = batch
